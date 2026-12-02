@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* Лаба 4: темна тема вмикається класом .dark на обгортці застосунку */
+@custom-variant dark (&:where(.dark, .dark *));

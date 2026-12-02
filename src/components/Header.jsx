@@ -1,7 +1,16 @@
-function Header() {
+function Header({ theme, onToggleTheme }) {
     return (
         // градієнтна шапка: flex-колонка по центру, великі відступи, тінь
-        <header className="flex flex-col items-center bg-gradient-to-br from-slate-900 via-indigo-800 to-violet-600 px-6 py-14 text-white shadow-xl">
+        <header className="relative flex flex-col items-center bg-gradient-to-br from-slate-900 via-indigo-800 to-violet-600 px-6 py-14 text-white shadow-xl dark:from-black dark:via-slate-900 dark:to-indigo-950">
+            {/* кнопка ручного перемикання теми */}
+            <button
+                type="button"
+                onClick={onToggleTheme}
+                className="absolute top-4 right-4 rounded-full border-2 border-white/60 bg-white/10 px-4 py-1 text-sm font-medium transition hover:bg-white/25"
+            >
+                {theme === "dark" ? "☀️ Денна тема" : "🌙 Нічна тема"}
+            </button>
+
             <h1 className="font-serif text-4xl font-bold tracking-wide md:text-5xl">
                 Veronika Kavalets CV
             </h1>
